@@ -20,3 +20,4 @@ sentry-sdk[fastapi]==2.71.0
 python-docx
 openpyxl
 python-pptx
+pg8000
