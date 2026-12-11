@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ragtest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ragtest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+
+  frontend-build:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  docker-smoke-test:
+    name: Docker image boots and ingests a file
+    needs: [backend-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ragtest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          load: true
+          push: false
+          tags: rag-agent-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start container
+        run: |
+          docker run -d --name api --network host \
+            -e PORT=8000 \
+            -e DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ragtest \
+            -e JWT_SECRET=ci-secret-ci-secret-ci-secret-1234567890 \
+            -e GROQ_API_KEY=ci-placeholder \
+            -e ALLOWED_ORIGINS=http://localhost:5173 \
+            rag-agent-api:ci
+      - name: Smoke test (health, register, upload, embed)
+        run: |
+          set -euo pipefail
+          BASE=http://localhost:8000
+          for i in $(seq 1 45); do
+            curl -fsS "$BASE/health/ready" >/dev/null 2>&1 && break
+            sleep 2
+          done
+          curl -fsS "$BASE/health/ready"; echo
+          TOKEN=$(curl -fsS -X POST "$BASE/api/v1/auth/register" \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"ci@example.com","password":"ci-password-123"}' | jq -r .access_token)
+          echo "The refund window is 30 days from delivery." > /tmp/ci.txt
+          DOC=$(curl -fsS -X POST "$BASE/api/v1/documents" \
+            -H "Authorization: Bearer $TOKEN" -F "file=@/tmp/ci.txt" | jq -r .id)
+          STATUS=processing
+          for i in $(seq 1 30); do
+            STATUS=$(curl -fsS "$BASE/api/v1/documents/$DOC" -H "Authorization: Bearer $TOKEN" | jq -r .status)
+            if [ "$STATUS" = "ready" ] || [ "$STATUS" = "failed" ]; then break; fi
+            sleep 2
+          done
+          echo "document status: $STATUS"
+          test "$STATUS" = "ready"
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs api

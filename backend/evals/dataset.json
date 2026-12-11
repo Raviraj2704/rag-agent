@@ -1,0 +1,162 @@
+{
+  "documents": [
+    {
+      "name": "employee_handbook.txt",
+      "text": "Annual leave: employees receive 24 days of paid annual leave per year. The probation period lasts 90 days for all new hires. Remote work is allowed up to 3 days per week with manager approval. Sick leave gives 10 paid sick days a year, and a doctor's note is required after 3 consecutive days. Expense claims must be submitted within 30 days together with the original receipts. Parental leave is 16 weeks of paid leave for each parent. The notice period is 60 days for senior staff and 30 days for everyone else. Core working hours are 10:00 to 16:00 local time. Every employee has a learning budget of 1,500 dollars per year for courses and books. Laptops are replaced every 3 years."
+    },
+    {
+      "name": "atlas_router_spec.txt",
+      "text": "The Atlas X200 router supports Wi-Fi 7 with a maximum throughput of 9.6 Gbps. It has four 2.5 Gbps Ethernet ports and one 10 Gbps SFP+ port. Firmware 3.2.1 was released in March 2026 and adds WPA3-Enterprise support. The operating temperature range is 0 to 40 degrees Celsius. Typical power consumption is 18 watts. The device carries a 3 year limited warranty. The default admin address is 192.168.8.1. To perform a factory reset, hold the reset button for 12 seconds until the light blinks. The router handles up to 256 simultaneous clients. The replacement power adapter has the part number PA-2200-EU."
+    },
+    {
+      "name": "travel_policy.txt",
+      "text": "Flights longer than 6 hours may be booked in premium economy. The hotel nightly cap is 180 dollars in tier-1 cities and 120 dollars elsewhere. The daily meal allowance is 65 dollars per person. All travel must be booked at least 14 days in advance. Personal vehicle mileage is reimbursed at 0.62 dollars per mile. Travel receipts are due within 10 business days after you return. The preferred airline partner is SkyBridge Airways. International trips require approval from a vice president. Car rentals are limited to the compact or midsize class. Alcohol is not reimbursable."
+    },
+    {
+      "name": "security_guidelines.txt",
+      "text": "Passwords must have a minimum of 14 characters. Multi-factor authentication is mandatory for all production systems. All laptops must use full-disk encryption. Security incidents must be reported within 1 hour to the security desk. Access rights are reviewed every quarter. Backups are encrypted and retained for 35 days. When you work on public Wi-Fi you must connect through the corporate VPN. Suspected phishing is reported with the Report Phish button. Installing new software requires approval from IT. USB storage devices are blocked by default."
+    }
+  ],
+  "questions": [
+    {
+      "q": "How many days of annual leave do employees get?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "24 days"
+      ]
+    },
+    {
+      "q": "How long is the probation period?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "90 days"
+      ]
+    },
+    {
+      "q": "How many days per week can I work remotely?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "3 days per week"
+      ]
+    },
+    {
+      "q": "When do I need a doctor's note for sick leave?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "3 consecutive days"
+      ]
+    },
+    {
+      "q": "How long do I have to submit expense claims?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "within 30 days"
+      ]
+    },
+    {
+      "q": "How much paid parental leave is offered?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "16 weeks"
+      ]
+    },
+    {
+      "q": "What is the yearly learning budget?",
+      "doc": "employee_handbook.txt",
+      "must_contain": [
+        "1,500 dollars"
+      ]
+    },
+    {
+      "q": "What is the maximum Wi-Fi throughput of the Atlas X200?",
+      "doc": "atlas_router_spec.txt",
+      "must_contain": [
+        "9.6 gbps"
+      ]
+    },
+    {
+      "q": "How do I factory reset the router?",
+      "doc": "atlas_router_spec.txt",
+      "must_contain": [
+        "12 seconds"
+      ]
+    },
+    {
+      "q": "What is the default admin address of the router?",
+      "doc": "atlas_router_spec.txt",
+      "must_contain": [
+        "192.168.8.1"
+      ]
+    },
+    {
+      "q": "What part number is the replacement power adapter?",
+      "doc": "atlas_router_spec.txt",
+      "must_contain": [
+        "pa-2200-eu"
+      ]
+    },
+    {
+      "q": "How many clients can connect at the same time?",
+      "doc": "atlas_router_spec.txt",
+      "must_contain": [
+        "256 simultaneous clients"
+      ]
+    },
+    {
+      "q": "What is the hotel nightly cap in tier-1 cities?",
+      "doc": "travel_policy.txt",
+      "must_contain": [
+        "180 dollars"
+      ]
+    },
+    {
+      "q": "How far in advance must travel be booked?",
+      "doc": "travel_policy.txt",
+      "must_contain": [
+        "14 days in advance"
+      ]
+    },
+    {
+      "q": "What is the daily meal allowance?",
+      "doc": "travel_policy.txt",
+      "must_contain": [
+        "65 dollars"
+      ]
+    },
+    {
+      "q": "Which airline is the preferred partner?",
+      "doc": "travel_policy.txt",
+      "must_contain": [
+        "skybridge airways"
+      ]
+    },
+    {
+      "q": "What is the minimum password length?",
+      "doc": "security_guidelines.txt",
+      "must_contain": [
+        "14 characters"
+      ]
+    },
+    {
+      "q": "How quickly must security incidents be reported?",
+      "doc": "security_guidelines.txt",
+      "must_contain": [
+        "within 1 hour"
+      ]
+    },
+    {
+      "q": "How long are backups retained?",
+      "doc": "security_guidelines.txt",
+      "must_contain": [
+        "35 days"
+      ]
+    },
+    {
+      "q": "What should I use when working on public Wi-Fi?",
+      "doc": "security_guidelines.txt",
+      "must_contain": [
+        "corporate vpn"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --soft: #eef2ff;
+  --primary: #4f46e5;
+  --strong: #4338ca;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #090b10;
+  --surface: #11141d;
+  --surface-2: #171b27;
+  --ink: #f1f5f9;
+  --muted: #8b96ac;
+  --line: #23293a;
+  --soft: #1b2238;
+  --primary: #6366f1;
+  --strong: #818cf8;
+  --danger: #f87171;
+  --danger-soft: #2a1419;
+  --ok: #4ade80;
+  --ok-soft: #0f2419;
+  --warn: #fbbf24;
+  --warn-soft: #292010;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-primary: var(--primary);
+  --color-strong: var(--strong);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+}
+
+/* ---- markdown inside assistant answers ---- */
+.md > * + * { margin-top: 0.7em; }
+.md p { line-height: 1.7; }
+.md ul { list-style: disc; padding-left: 1.35rem; }
+.md ol { list-style: decimal; padding-left: 1.35rem; }
+.md li + li { margin-top: 0.25em; }
+.md a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
+.md strong { font-weight: 600; }
+.md h1, .md h2, .md h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.3; }
+.md h1 { font-size: 1.2rem; }
+.md h2 { font-size: 1.1rem; }
+.md h3 { font-size: 1rem; }
+.md code { font-family: var(--font-mono); font-size: 0.85em; background: var(--soft); padding: 0.12em 0.38em; border-radius: 6px; }
+.md pre { overflow-x: auto; background: var(--surface-2); border: 1px solid var(--line); padding: 0.85rem 1rem; border-radius: 12px; }
+.md pre code { background: none; padding: 0; }
+.md blockquote { border-left: 3px solid var(--primary); padding-left: 0.9rem; color: var(--muted); }
+.md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9em; }
+.md th, .md td { border: 1px solid var(--line); padding: 0.45rem 0.75rem; text-align: left; }
+.md th { background: var(--surface-2); font-weight: 600; }
+
+/* ---- motion helpers ---- */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes slide-up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.cursor { display: inline-block; width: 0.45em; height: 1.05em; margin-left: 2px; vertical-align: text-bottom; background: var(--primary); border-radius: 2px; animation: blink 1s steps(2) infinite; }
+.sheet { animation: slide-up 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.fade { animation: fade-in 0.18s ease-out; }
+.skeleton { position: relative; overflow: hidden; background: var(--line); border-radius: 10px; }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 60%, transparent), transparent); animation: shimmer 1.4s infinite; }
+
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
